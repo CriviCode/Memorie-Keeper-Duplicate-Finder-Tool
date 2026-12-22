@@ -1,0 +1,32 @@
+name: Build Windows exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: PictureDuplicateDetector
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Build exe
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name PictureDuplicateDetector --hidden-import PIL._tkinter_finder --hidden-import send2trash.plat_win --exclude-module scipy --exclude-module matplotlib --exclude-module pandas --exclude-module IPython main.py
+
+      - name: Upload exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: PictureDuplicateDetector-exe
+          path: PictureDuplicateDetector/dist/PictureDuplicateDetector.exe
+          if-no-files-found: error
