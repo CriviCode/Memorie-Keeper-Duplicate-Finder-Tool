@@ -1,0 +1,4 @@
+Pillow>=10.0
+numpy>=1.26
+Send2Trash>=1.8
+pyinstaller>=6.0
