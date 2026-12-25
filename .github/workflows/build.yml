@@ -22,8 +22,7 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Build exe
-        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --icon=../APPLOGO.ico --name PictureDuplicateDetector --hidden-import PIL._tkinter_finder --hidden-import send2trash.plat_win --exclude-module scipy --exclude-module matplotlib --exclude-module pandas --exclude-module IPython main.py
-        
+        run: python         run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name PictureDuplicateDetector --hidden-import PIL._tkinter_finder --hidden-import send2trash.plat_win --collect-all pillow_heif --exclude-module scipy --exclude-module matplotlib --exclude-module pandas --exclude-module IPython main.py
       
       - name: Upload exe
         uses: actions/upload-artifact@v4
